@@ -1,0 +1,26 @@
+{
+  "name": "Chef Mikhayla's Kitchen",
+  "short_name": "Mikhayla's Kitchen",
+  "description": "A colourful cooking spelling & reading game personalized for Mikhayla with cute animal chefs, stickers, and badges.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EB",
+  "theme_color": "#FF6B9D",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    {
+      "src": "./assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

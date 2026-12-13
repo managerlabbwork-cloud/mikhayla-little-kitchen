@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Chef Mikhayla's Kitchen — Spelling &amp; Reading Game</title>
+  <meta name="description" content="A colourful cooking spelling and reading game personalized for Mikhayla with cute animal chefs, stickers, and chef badges!" />
+
+  <!-- PWA & Mobile Install Meta -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#FF6B9D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mikhayla's Kitchen" />
+  <link rel="apple-touch-icon" href="./assets/images/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/images/icon-192.png" />
+
+  <!-- Friendly Rounded Kid-Readable Fonts (with offline fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Background Doodles -->
+  <div class="bg-doodles" aria-hidden="true">
+    <span class="doodle d1">🧁</span>
+    <span class="doodle d2">⭐</span>
+    <span class="doodle d3">🍓</span>
+    <span class="doodle d4">🥄</span>
+    <span class="doodle d5">🍩</span>
+    <span class="doodle d6">✨</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <button id="btn-home" class="icon-pill hidden" aria-label="Go Home">
+        <span>🏠</span>
+      </button>
+
+      <div class="brand-chip" id="brand-chip">
+        <span class="brand-hat">👩‍🍳</span>
+        <span class="brand-title">Chef Mikhayla</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="star-pill" id="star-pill" title="Mikhayla's Stars">
+          <span class="star-icon">⭐</span>
+          <span id="total-stars">0</span>
+        </div>
+        <button id="btn-top-qr" class="icon-pill" aria-label="Phone QR Code" title="Scan QR to Install on Phone">
+          <span>📱</span>
+        </button>
+        <button id="btn-sound" class="icon-pill" aria-label="Toggle Sound" title="Sound On/Off">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="main-stage">
+
+      <!-- ==================== HOME SCREEN ==================== -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <div class="hero-chef-wrap">
+            <img id="home-chef-img" src="./assets/images/chef-bunny.png" alt="Cute Animal Chef" class="hero-chef-img" />
+            <div class="chef-sparkle s1">✨</div>
+            <div class="chef-sparkle s2">⭐</div>
+          </div>
+          <div class="hero-text">
+            <div class="greeting-badge">🎉 Welcome Back, Mikhayla!</div>
+            <h1>Mikhayla's Little Kitchen</h1>
+            <p id="home-chef-quote" class="chef-speech">"Let's cook yummy words together, Mikhayla!"</p>
+          </div>
+        </div>
+
+        <!-- Choose Your Cooking Buddy -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2>🐾 Pick Your Chef Buddy</h2>
+          </div>
+          <div id="chef-picker" class="chef-picker" role="radiogroup" aria-label="Pick your animal chef">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Play Modes -->
+        <div class="mode-grid">
+          <button id="btn-play-spell" class="mode-card mode-spell">
+            <div class="mode-icon">🍲</div>
+            <div class="mode-body">
+              <div class="mode-tag">Spelling &amp; Phonics</div>
+              <h3>Spell &amp; Cook!</h3>
+              <p>Tap letters to cook yummy dishes</p>
+            </div>
+            <div class="mode-arrow">▶</div>
+          </button>
+
+          <button id="btn-play-read" class="mode-card mode-read">
+            <div class="mode-icon">📖</div>
+            <div class="mode-body">
+              <div class="mode-tag">Reading Practice</div>
+              <h3>Read &amp; Serve!</h3>
+              <p>Read short orders for animal friends</p>
+            </div>
+            <div class="mode-arrow">▶</div>
+          </button>
+
+          <button id="btn-open-cookbook" class="mode-card mode-cookbook">
+            <div class="mode-icon">🏆</div>
+            <div class="mode-body">
+              <div class="mode-tag">Rewards &amp; Stickers</div>
+              <h3>Sticker Cookbook</h3>
+              <p><span id="home-sticker-count">0</span> stickers &amp; <span id="home-badge-count">0</span> badges unlocked</p>
+            </div>
+            <div class="mode-arrow">▶</div>
+          </button>
+        </div>
+
+        <!-- Install on Phone Card -->
+        <div id="install-card" class="install-card">
+          <div class="install-info">
+            <span class="install-icon">📱</span>
+            <div>
+              <strong>Save on Your Phone!</strong>
+              <p>Play offline anytime like a real app</p>
+            </div>
+          </div>
+          <button id="btn-install-app" class="btn-chunky btn-mint">Install</button>
+        </div>
+      </section>
+
+      <!-- ==================== SPELL & COOK SCREEN ==================== -->
+      <section id="view-spell" class="view">
+        <!-- Level Tabs -->
+        <div class="level-tabs" role="tablist" aria-label="Difficulty level">
+          <button class="level-tab" data-level="easy" role="tab">
+            <span>🥚</span> 3 Letters
+          </button>
+          <button class="level-tab active" data-level="medium" role="tab">
+            <span>🎂</span> 4 Letters
+          </button>
+          <button class="level-tab" data-level="challenge" role="tab">
+            <span>🍕</span> 5 Letters
+          </button>
+        </div>
+
+        <!-- Kitchen Stage Card -->
+        <div class="kitchen-stage">
+          <div class="kitchen-top-row">
+            <div class="mini-chef-bubble">
+              <img id="spell-chef-img" src="./assets/images/chef-bunny.png" alt="Chef Buddy" class="mini-chef-avatar" />
+              <div id="spell-chef-msg" class="speech-bubble">Let's spell CAKE!</div>
+            </div>
+            <div class="round-progress" id="spell-progress-pill">1 / 12</div>
+          </div>
+
+          <!-- Dish Picture & Cooking Pot -->
+          <div class="dish-showcase">
+            <button id="btn-speak-word" class="dish-circle" aria-label="Hear the word">
+              <span id="spell-dish-emoji" class="dish-emoji">🎂</span>
+              <span class="speak-badge">🔊 Hear</span>
+            </button>
+            <div class="dish-meta">
+              <div id="spell-dish-hint" class="dish-clue">A sweet birthday treat!</div>
+              <div id="spell-phonics-hint" class="phonics-pill">Tap a letter to hear its sound</div>
+            </div>
+          </div>
+
+          <!-- Letter Slots -->
+          <div id="letter-slots" class="letter-slots" aria-label="Word spelling slots">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Bouncy Letter Tiles Tray -->
+        <div class="tiles-tray-card">
+          <div id="letter-tiles" class="letter-tiles">
+            <!-- Populated by JS -->
+          </div>
+          <div class="helper-row">
+            <button id="btn-hint" class="btn-chunky btn-sunny">💡 Hint</button>
+            <button id="btn-say-slow" class="btn-chunky btn-sky">🐢 Slow</button>
+            <button id="btn-skip-word" class="btn-chunky btn-soft">Next ⏭️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== READ & SERVE SCREEN ==================== -->
+      <section id="view-read" class="view">
+        <div class="cafe-card">
+          <div class="cafe-header">
+            <span class="cafe-badge">🍽️ Mikhayla's Cozy Cafe</span>
+            <span class="round-progress" id="read-score-pill">Served: 0</span>
+          </div>
+
+          <div class="customer-stage">
+            <img id="read-customer-img" src="./assets/images/chef-bear.png" alt="Hungry Animal Friend" class="customer-avatar" />
+            <div class="order-bubble">
+              <div class="order-label">Tap any word to hear it!</div>
+              <div id="read-sentence-words" class="sentence-words">
+                <!-- Interactive tappable words -->
+              </div>
+            </div>
+          </div>
+
+          <div class="read-controls">
+            <button id="btn-read-aloud" class="btn-chunky btn-pink">🔊 Read Order Aloud</button>
+          </div>
+        </div>
+
+        <div class="serving-tray-section">
+          <h3 class="tray-title">Tap the yummy dish to serve! 👇</h3>
+          <div id="read-choices" class="read-choices">
+            <!-- 3 big dish choice buttons -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STICKER COOKBOOK & BADGES ==================== -->
+      <section id="view-cookbook" class="view">
+        <div class="cookbook-header-card">
+          <div class="cookbook-title-row">
+            <div>
+              <h2>📖 Mikhayla's Cookbook</h2>
+              <p id="cookbook-summary">Cook words to collect shiny stickers!</p>
+            </div>
+            <div class="big-star-badge">
+              <span>⭐</span>
+              <strong id="cookbook-stars">0</strong>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div id="cookbook-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="cookbook-tabs">
+            <button id="tab-stickers" class="cookbook-tab active">🍓 Stickers</button>
+            <button id="tab-badges" class="cookbook-tab">🏅 Chef Badges</button>
+          </div>
+        </div>
+
+        <div id="cookbook-stickers-grid" class="stickers-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="cookbook-badges-grid" class="badges-grid hidden">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== CELEBRATION MODAL (DISH COOKED) ==================== -->
+  <div id="modal-celebrate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+    <div class="modal-card celebrate-card">
+      <div class="celebrate-stars" id="celebrate-stars">⭐⭐⭐</div>
+      <div class="celebrate-dish-wrap">
+        <span id="celebrate-emoji" class="celebrate-emoji">🎂</span>
+      </div>
+      <h2 id="celebrate-title">Yummy CAKE!</h2>
+      <div id="celebrate-word-letters" class="celebrate-word-letters"></div>
+      <p id="celebrate-sentence" class="celebrate-sentence">"Bake a pink cake!"</p>
+      <div id="celebrate-new-sticker" class="new-sticker-pill hidden">✨ New Sticker Added to Cookbook!</div>
+      <div id="celebrate-badge-unlock" class="new-badge-banner hidden">
+        <span id="unlock-badge-icon">🏅</span>
+        <div>
+          <small>New Chef Badge!</small>
+          <strong id="unlock-badge-name">Sweet Speller</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-hear-celebrate" class="btn-chunky btn-sky">🔊 Read Again</button>
+        <button id="btn-next-dish" class="btn-chunky btn-pink">Cook Next! ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSTALL ON PHONE MODAL ==================== -->
+  <div id="modal-install" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card install-modal-card">
+      <button id="btn-close-install" class="modal-close" aria-label="Close">✕</button>
+      <div class="install-modal-icon">📱✨</div>
+      <h2 id="install-modal-title">Install on Your Phone</h2>
+      <p class="install-intro">Add <strong>Mikhayla's Kitchen</strong> to your home screen so she can play full-screen, even offline!</p>
+
+      <div id="install-android-box" class="install-guide-box hidden">
+        <button id="btn-trigger-native-install" class="btn-chunky btn-pink full-width">⬇️ Tap to Install App Now</button>
+      </div>
+
+      <div class="qr-box">
+        <img src="./assets/images/install-qr.png" alt="QR Code to install Chef Mikhayla's Kitchen" class="qr-image" />
+        <p class="qr-caption">📷 Scan with Android or iPhone camera</p>
+      </div>
+
+      <div class="install-steps">
+        <div class="install-step">
+          <span class="step-num">🍎</span>
+          <div>
+            <strong>On iPhone / iPad (Safari):</strong>
+            <p>Tap the <strong>Share</strong> button ⬆️ at the bottom, then tap <strong>"Add to Home Screen"</strong> ➕.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <span class="step-num">🤖</span>
+          <div>
+            <strong>On Android (Chrome):</strong>
+            <p>Tap the <strong>⋮ Menu</strong> at the top right, then tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-done-install" class="btn-chunky btn-mint full-width">Got It!</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
