@@ -2,7 +2,7 @@
 // Chef Mikhayla's Kitchen — Offline-First Service Worker (PWA)
 // ============================================================
 
-const CACHE_NAME = "mikhayla-kitchen-v2";
+const CACHE_NAME = "mikhayla-kitchen-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

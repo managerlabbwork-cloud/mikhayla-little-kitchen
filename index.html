@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Chef Mikhayla's Kitchen — Spelling &amp; Reading Game</title>
-  <meta name="description" content="A colourful cooking spelling and reading game personalized for Mikhayla with cute animal chefs, stickers, and chef badges!" />
+  <title>Chef Mikhayla's Kitchen — Learning Buddies Adventure</title>
+  <meta name="description" content="A colourful cooking spelling and reading adventure personalized for Mikhayla with cute animal chefs, stage badges, wearable rewards, and stickers!" />
 
   <!-- PWA & Mobile Install Meta -->
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#FF6B9D" />
+  <meta name="theme-color" content="#FF5C93" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Mikhayla's Kitchen" />
@@ -26,26 +26,30 @@
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Floating Background Doodles -->
+  <!-- Dreamy Floating Pastel Sky Doodles -->
   <div class="bg-doodles" aria-hidden="true">
-    <span class="doodle d1">🧁</span>
-    <span class="doodle d2">⭐</span>
-    <span class="doodle d3">🍓</span>
-    <span class="doodle d4">🥄</span>
-    <span class="doodle d5">🍩</span>
-    <span class="doodle d6">✨</span>
+    <span class="doodle d1">☁️</span>
+    <span class="doodle d2">☁️</span>
+    <span class="doodle d3">🌈</span>
+    <span class="doodle d4">✨</span>
+    <span class="doodle d5">🍓</span>
+    <span class="doodle d6">🧁</span>
   </div>
 
   <div class="app-shell">
-    <!-- Persistent Top Bar -->
+    <!-- Floating White Pill Header (Learning Buddies Style) -->
     <header class="top-bar">
-      <button id="btn-home" class="icon-pill hidden" aria-label="Go Home">
-        <span>🏠</span>
-      </button>
-
-      <div class="brand-chip" id="brand-chip">
-        <span class="brand-hat">👩‍🍳</span>
-        <span class="brand-title">Chef Mikhayla</span>
+      <div class="header-left">
+        <button id="btn-home" class="icon-pill hidden" aria-label="Go Home" title="Back to Home">
+          <span>🏠</span>
+        </button>
+        <div class="brand-lockup" id="brand-chip">
+          <span class="brand-rainbow">🌈</span>
+          <div class="brand-copy">
+            <span class="brand-title">Mikhayla's Kitchen</span>
+            <span class="brand-sub">Learning Buddies Adventure!</span>
+          </div>
+        </div>
       </div>
 
       <div class="top-actions">
@@ -53,10 +57,14 @@
           <span class="star-icon">⭐</span>
           <span id="total-stars">0</span>
         </div>
-        <button id="btn-top-qr" class="icon-pill" aria-label="Phone QR Code" title="Scan QR to Install on Phone">
+        <button id="btn-top-rewards" class="rewards-pill" aria-label="My Rewards">
+          <span>🎁</span>
+          <span class="rewards-label">My Rewards</span>
+        </button>
+        <button id="btn-top-qr" class="icon-pill icon-mint" aria-label="Phone QR Code" title="Scan QR to Install on Phone">
           <span>📱</span>
         </button>
-        <button id="btn-sound" class="icon-pill" aria-label="Toggle Sound" title="Sound On/Off">
+        <button id="btn-sound" class="icon-pill icon-sky" aria-label="Toggle Sound" title="Sound On/Off">
           <span id="sound-icon">🔊</span>
         </button>
       </div>
@@ -65,62 +73,87 @@
     <!-- MAIN CONTENT VIEWS -->
     <main class="main-stage">
 
-      <!-- ==================== HOME SCREEN ==================== -->
+      <!-- ==================== HOME SCREEN (3-STAGE ADVENTURE) ==================== -->
       <section id="view-home" class="view active">
-        <div class="hero-card">
-          <div class="hero-chef-wrap">
-            <img id="home-chef-img" src="./assets/images/chef-bunny.png" alt="Cute Animal Chef" class="hero-chef-img" />
-            <div class="chef-sparkle s1">✨</div>
-            <div class="chef-sparkle s2">⭐</div>
-          </div>
-          <div class="hero-text">
-            <div class="greeting-badge">🎉 Welcome Back, Mikhayla!</div>
-            <h1>Mikhayla's Little Kitchen</h1>
-            <p id="home-chef-quote" class="chef-speech">"Let's cook yummy words together, Mikhayla!"</p>
-          </div>
+        <div class="home-heading">
+          <h1>Choose Your Adventure, Mikhayla! ✨</h1>
+          <p>Pick a cooking buddy to spell, read, and collect shiny stars!</p>
         </div>
 
-        <!-- Choose Your Cooking Buddy -->
-        <div class="section-card">
-          <div class="section-header">
-            <h2>🐾 Pick Your Chef Buddy</h2>
-          </div>
-          <div id="chef-picker" class="chef-picker" role="radiogroup" aria-label="Pick your animal chef">
-            <!-- Populated by JS -->
-          </div>
+        <!-- 3-Stage Adventure Grid -->
+        <div id="stage-cards-grid" class="stage-grid">
+          <!-- Stage 1: Easy (Bella Bunny) -->
+          <article class="stage-card stage-pink" data-stage="easy">
+            <div class="stage-top-badges">
+              <span class="stage-pill">Stage 1 • Easy</span>
+              <span class="star-rate-pill">+1 ⭐ / Q</span>
+            </div>
+            <div class="stage-buddy-wrap">
+              <img src="./assets/images/chef-bunny.png" alt="Bella Bunny" class="stage-buddy-img" />
+              <span class="buddy-acc-badge hidden" data-acc-for="bunny"></span>
+              <span class="stage-done-check hidden" id="done-easy">✅</span>
+            </div>
+            <h2>Little Whisk</h2>
+            <div class="stage-buddy-name">with Bella Bunny</div>
+            <div class="stage-skills-box">3-Letter Cooking Words • Phonics &amp; Letter Sounds</div>
+            <div class="stage-prize">🍓 Win Berry Badge</div>
+            <button class="btn-chunky btn-stage-pink full-width btn-start-stage" data-level="easy">Play Now! 🚀</button>
+          </article>
+
+          <!-- Stage 2: Medium (Barnaby Bear — Recommended for Age 4 Medium) -->
+          <article class="stage-card stage-sunny" data-stage="medium">
+            <div class="stage-top-badges">
+              <span class="stage-pill">Stage 2 • Medium</span>
+              <span class="star-rate-pill">+2 ⭐ / Q</span>
+            </div>
+            <div class="stage-buddy-wrap">
+              <img src="./assets/images/chef-bear.png" alt="Barnaby Bear" class="stage-buddy-img" />
+              <span class="buddy-acc-badge hidden" data-acc-for="bear"></span>
+              <span class="stage-done-check hidden" id="done-medium">✅</span>
+            </div>
+            <h2>Clever Baker</h2>
+            <div class="stage-buddy-name">with Barnaby Bear</div>
+            <div class="stage-skills-box">4-Letter Bakery Words • Spell &amp; Cook Dishes</div>
+            <div class="stage-prize">🧁 Win Cupcake Badge</div>
+            <button class="btn-chunky btn-stage-sunny full-width btn-start-stage" data-level="medium">Play Now! 🚀</button>
+          </article>
+
+          <!-- Stage 3: Challenge (Cleo Cat) -->
+          <article class="stage-card stage-purple" data-stage="challenge">
+            <div class="stage-top-badges">
+              <span class="stage-pill">Stage 3 • Super</span>
+              <span class="star-rate-pill">+3 ⭐ / Q</span>
+            </div>
+            <div class="stage-buddy-wrap">
+              <img src="./assets/images/chef-cat.png" alt="Cleo Cat" class="stage-buddy-img" />
+              <span class="buddy-acc-badge hidden" data-acc-for="cat"></span>
+              <span class="stage-done-check hidden" id="done-challenge">✅</span>
+            </div>
+            <h2>Super Chef</h2>
+            <div class="stage-buddy-name">with Cleo Cat</div>
+            <div class="stage-skills-box">5-Letter Bistro Words • Full Dish Sentences</div>
+            <div class="stage-prize">👑 Win Rainbow Crown</div>
+            <button class="btn-chunky btn-stage-purple full-width btn-start-stage" data-level="challenge">Play Now! 🚀</button>
+          </article>
         </div>
 
-        <!-- Play Modes -->
-        <div class="mode-grid">
-          <button id="btn-play-spell" class="mode-card mode-spell">
-            <div class="mode-icon">🍲</div>
-            <div class="mode-body">
-              <div class="mode-tag">Spelling &amp; Phonics</div>
-              <h3>Spell &amp; Cook!</h3>
-              <p>Tap letters to cook yummy dishes</p>
+        <!-- Bonus Reading Mode: Read & Serve Cafe with Pipo Panda -->
+        <div class="cafe-banner-card">
+          <div class="cafe-banner-left">
+            <div class="cafe-buddy-wrap">
+              <img src="./assets/images/chef-panda.png" alt="Pipo Panda" class="cafe-buddy-img" />
+              <span class="buddy-acc-badge hidden" data-acc-for="panda"></span>
             </div>
-            <div class="mode-arrow">▶</div>
-          </button>
-
-          <button id="btn-play-read" class="mode-card mode-read">
-            <div class="mode-icon">📖</div>
-            <div class="mode-body">
-              <div class="mode-tag">Reading Practice</div>
-              <h3>Read &amp; Serve!</h3>
-              <p>Read short orders for animal friends</p>
+            <div class="cafe-banner-copy">
+              <div class="cafe-pill-row">
+                <span class="stage-pill pill-mint">Reading Cafe</span>
+                <span class="star-rate-pill">+2 ⭐ / Order</span>
+              </div>
+              <h3>Read &amp; Serve with Pipo Panda!</h3>
+              <p>Read short 3–4 word orders &amp; tap any word to hear it aloud.</p>
             </div>
-            <div class="mode-arrow">▶</div>
-          </button>
-
-          <button id="btn-open-cookbook" class="mode-card mode-cookbook">
-            <div class="mode-icon">🏆</div>
-            <div class="mode-body">
-              <div class="mode-tag">Rewards &amp; Stickers</div>
-              <h3>Sticker Cookbook</h3>
-              <p><span id="home-sticker-count">0</span> stickers &amp; <span id="home-badge-count">0</span> badges unlocked</p>
-            </div>
-            <div class="mode-arrow">▶</div>
-          </button>
+          </div>
+          <button id="btn-play-read" class="btn-chunky btn-mint">Serve Orders! 🍽️</button>
         </div>
 
         <!-- Install on Phone Card -->
@@ -128,37 +161,37 @@
           <div class="install-info">
             <span class="install-icon">📱</span>
             <div>
-              <strong>Save on Your Phone!</strong>
-              <p>Play offline anytime like a real app</p>
+              <strong>Save on Phone or Scan QR!</strong>
+              <p>Works offline anytime on Android &amp; iPhone</p>
             </div>
           </div>
-          <button id="btn-install-app" class="btn-chunky btn-mint">Install</button>
+          <button id="btn-install-app" class="btn-chunky btn-pink">QR &amp; Install</button>
         </div>
       </section>
 
-      <!-- ==================== SPELL & COOK SCREEN ==================== -->
+      <!-- ==================== SPELL & COOK STAGE SCREEN ==================== -->
       <section id="view-spell" class="view">
-        <!-- Level Tabs -->
-        <div class="level-tabs" role="tablist" aria-label="Difficulty level">
-          <button class="level-tab" data-level="easy" role="tab">
-            <span>🥚</span> 3 Letters
-          </button>
-          <button class="level-tab active" data-level="medium" role="tab">
-            <span>🎂</span> 4 Letters
-          </button>
-          <button class="level-tab" data-level="challenge" role="tab">
-            <span>🍕</span> 5 Letters
-          </button>
+        <!-- Stage Quest Progress Bar -->
+        <div class="quest-bar-card">
+          <div class="quest-top">
+            <span id="spell-stage-label" class="quest-stage-tag">Stage 2 • Medium</span>
+            <span id="spell-progress-pill" class="round-progress">Dish 1 of 5</span>
+          </div>
+          <div class="progress-track">
+            <div id="spell-quest-fill" class="progress-fill" style="width: 20%"></div>
+          </div>
         </div>
 
         <!-- Kitchen Stage Card -->
         <div class="kitchen-stage">
           <div class="kitchen-top-row">
             <div class="mini-chef-bubble">
-              <img id="spell-chef-img" src="./assets/images/chef-bunny.png" alt="Chef Buddy" class="mini-chef-avatar" />
+              <div class="mini-chef-wrap">
+                <img id="spell-chef-img" src="./assets/images/chef-bear.png" alt="Chef Buddy" class="mini-chef-avatar" />
+                <span id="spell-chef-acc" class="mini-acc-badge hidden"></span>
+              </div>
               <div id="spell-chef-msg" class="speech-bubble">Let's spell CAKE!</div>
             </div>
-            <div class="round-progress" id="spell-progress-pill">1 / 12</div>
           </div>
 
           <!-- Dish Picture & Cooking Pot -->
@@ -187,7 +220,7 @@
           <div class="helper-row">
             <button id="btn-hint" class="btn-chunky btn-sunny">💡 Hint</button>
             <button id="btn-say-slow" class="btn-chunky btn-sky">🐢 Slow</button>
-            <button id="btn-skip-word" class="btn-chunky btn-soft">Next ⏭️</button>
+            <button id="btn-skip-word" class="btn-chunky btn-soft">Skip ⏭️</button>
           </div>
         </div>
       </section>
@@ -201,7 +234,7 @@
           </div>
 
           <div class="customer-stage">
-            <img id="read-customer-img" src="./assets/images/chef-bear.png" alt="Hungry Animal Friend" class="customer-avatar" />
+            <img id="read-customer-img" src="./assets/images/chef-panda.png" alt="Hungry Animal Friend" class="customer-avatar" />
             <div class="order-bubble">
               <div class="order-label">Tap any word to hear it!</div>
               <div id="read-sentence-words" class="sentence-words">
@@ -223,13 +256,13 @@
         </div>
       </section>
 
-      <!-- ==================== STICKER COOKBOOK & BADGES ==================== -->
+      <!-- ==================== MY REWARDS (BUDDIES, STICKERS & BADGES) ==================== -->
       <section id="view-cookbook" class="view">
         <div class="cookbook-header-card">
           <div class="cookbook-title-row">
             <div>
-              <h2>📖 Mikhayla's Cookbook</h2>
-              <p id="cookbook-summary">Cook words to collect shiny stickers!</p>
+              <h2>🎁 Mikhayla's Rewards</h2>
+              <p id="cookbook-summary">Tap your buddies to hear them giggle &amp; dress them up!</p>
             </div>
             <div class="big-star-badge">
               <span>⭐</span>
@@ -241,16 +274,38 @@
             <div id="cookbook-progress-bar" class="progress-fill" style="width: 0%"></div>
           </div>
 
-          <div class="cookbook-tabs">
-            <button id="tab-stickers" class="cookbook-tab active">🍓 Stickers</button>
-            <button id="tab-badges" class="cookbook-tab">🏅 Chef Badges</button>
+          <div class="cookbook-tabs three-tabs">
+            <button id="tab-buddies" class="cookbook-tab active">🐾 Buddies</button>
+            <button id="tab-stickers" class="cookbook-tab">🍓 Stickers</button>
+            <button id="tab-badges" class="cookbook-tab">🏅 Badges</button>
           </div>
         </div>
 
-        <div id="cookbook-stickers-grid" class="stickers-grid">
+        <!-- Tab 1: Interactive Buddies & Wearable Accessories -->
+        <div id="rewards-buddies-panel" class="buddies-panel">
+          <div class="dressup-card">
+            <h3>✨ Dress Up Your Buddies!</h3>
+            <p class="dressup-hint">Finish stages to unlock cute wearable accessories, then tap to wear them!</p>
+            <div id="accessory-picker" class="accessory-picker">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div id="interactive-buddies-grid" class="interactive-buddies-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="reset-row">
+            <button id="btn-open-reset" class="btn-text-muted">🔄 Parent: Reset Progress</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Sticker Cookbook -->
+        <div id="cookbook-stickers-grid" class="stickers-grid hidden">
           <!-- Populated by JS -->
         </div>
 
+        <!-- Tab 3: Chef Badges -->
         <div id="cookbook-badges-grid" class="badges-grid hidden">
           <!-- Populated by JS -->
         </div>
@@ -259,32 +314,45 @@
     </main>
   </div>
 
-  <!-- ==================== CELEBRATION MODAL (DISH COOKED) ==================== -->
+  <!-- ==================== DISH COOKED CELEBRATION MODAL ==================== -->
   <div id="modal-celebrate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
     <div class="modal-card celebrate-card">
-      <div class="celebrate-stars" id="celebrate-stars">⭐⭐⭐</div>
+      <div class="celebrate-stars" id="celebrate-stars">+2 ⭐</div>
       <div class="celebrate-dish-wrap">
         <span id="celebrate-emoji" class="celebrate-emoji">🎂</span>
       </div>
       <h2 id="celebrate-title">Yummy CAKE!</h2>
       <div id="celebrate-word-letters" class="celebrate-word-letters"></div>
-      <p id="celebrate-sentence" class="celebrate-sentence">"Bake a pink cake!"</p>
+      <p id="celebrate-sentence" class="celebrate-sentence">"Bake a pink birthday cake!"</p>
       <div id="celebrate-new-sticker" class="new-sticker-pill hidden">✨ New Sticker Added to Cookbook!</div>
       <div id="celebrate-badge-unlock" class="new-badge-banner hidden">
         <span id="unlock-badge-icon">🏅</span>
         <div>
-          <small>New Chef Badge!</small>
-          <strong id="unlock-badge-name">Sweet Speller</strong>
+          <small>New Reward Unlocked!</small>
+          <strong id="unlock-badge-name">Cupcake Badge</strong>
         </div>
       </div>
       <div class="modal-actions">
         <button id="btn-hear-celebrate" class="btn-chunky btn-sky">🔊 Read Again</button>
-        <button id="btn-next-dish" class="btn-chunky btn-pink">Cook Next! ▶</button>
+        <button id="btn-next-dish" class="btn-chunky btn-pink">Next Dish! ▶</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== INSTALL ON PHONE MODAL ==================== -->
+  <!-- ==================== STAGE COMPLETE TROPHY MODAL ==================== -->
+  <div id="modal-stage-complete" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stage-win-title">
+    <div class="modal-card celebrate-card">
+      <div class="stage-win-trophy" id="stage-win-icon">🧁</div>
+      <h2 id="stage-win-title">Stage Complete, Mikhayla!</h2>
+      <p id="stage-win-desc" class="celebrate-sentence">You finished all 5 dishes and unlocked a shiny new wearable badge!</p>
+      <div class="modal-actions">
+        <button id="btn-stage-rewards" class="btn-chunky btn-sunny">🎁 My Rewards</button>
+        <button id="btn-stage-home" class="btn-chunky btn-pink">🏠 Adventures</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSTALL & QR CODE MODAL ==================== -->
   <div id="modal-install" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="modal-card install-modal-card">
       <button id="btn-close-install" class="modal-close" aria-label="Close">✕</button>
@@ -306,19 +374,32 @@
           <span class="step-num">🍎</span>
           <div>
             <strong>On iPhone / iPad (Safari):</strong>
-            <p>Tap the <strong>Share</strong> button ⬆️ at the bottom, then tap <strong>"Add to Home Screen"</strong> ➕.</p>
+            <p>Tap <strong>Share</strong> ⬆️ at the bottom, then tap <strong>"Add to Home Screen"</strong> ➕.</p>
           </div>
         </div>
         <div class="install-step">
           <span class="step-num">🤖</span>
           <div>
             <strong>On Android (Chrome):</strong>
-            <p>Tap the <strong>⋮ Menu</strong> at the top right, then tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+            <p>Tap <strong>⋮ Menu</strong> at the top right, then tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
           </div>
         </div>
       </div>
 
       <button id="btn-done-install" class="btn-chunky btn-mint full-width">Got It!</button>
+    </div>
+  </div>
+
+  <!-- ==================== RESET PROGRESS MODAL ==================== -->
+  <div id="modal-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <div class="install-modal-icon">🔄</div>
+      <h2 id="reset-modal-title">Start Fresh?</h2>
+      <p class="install-intro">This will reset Mikhayla's stars, stickers, and badges back to zero so she can play again from the start.</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" class="btn-chunky btn-soft">Cancel</button>
+        <button id="btn-confirm-reset" class="btn-chunky btn-pink">Yes, Reset</button>
+      </div>
     </div>
   </div>
 
